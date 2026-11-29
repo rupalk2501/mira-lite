@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 100
+exclude = [".venv", "lambda_package"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
