@@ -21,3 +21,21 @@ def test_environment_overrides_defaults(monkeypatch):
     assert settings.model == "other-model"
     assert settings.timeout_seconds == 5.0
     assert settings.max_input_chars == 100
+
+
+def test_secret_is_read_from_ssm_when_env_var_is_missing(monkeypatch):
+    from app import config
+
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY_SSM_PARAM", "/mira-lite/openai-api-key")
+    monkeypatch.setattr(config, "_read_ssm_parameter", lambda name: f"value-of-{name}")
+    assert config.load_settings().api_key == "value-of-/mira-lite/openai-api-key"
+
+
+def test_env_var_wins_over_ssm(monkeypatch):
+    from app import config
+
+    monkeypatch.setenv("OPENAI_API_KEY", "from-env")
+    monkeypatch.setenv("OPENAI_API_KEY_SSM_PARAM", "/mira-lite/openai-api-key")
+    monkeypatch.setattr(config, "_read_ssm_parameter", lambda name: "from-ssm")
+    assert config.load_settings().api_key == "from-env"

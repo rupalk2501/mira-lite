@@ -76,3 +76,18 @@ def test_request_id_header_is_echoed(client):
     )
     assert response.headers["x-request-id"] == "abc-123"
     assert response.json()["request_id"] == "abc-123"
+
+
+def test_token_is_required_when_configured(client, monkeypatch):
+    monkeypatch.setenv("MIRA_API_TOKEN", "secret-token")
+    body = {"text": "Hello", "target_language": "Finnish"}
+    wrong = {"x-api-key": "wrong"}
+    right = {"x-api-key": "secret-token"}
+    assert client.post("/translate", json=body).status_code == 401
+    assert client.post("/translate", json=body, headers=wrong).status_code == 401
+    assert client.post("/translate", json=body, headers=right).status_code == 200
+
+
+def test_health_does_not_need_a_token(client, monkeypatch):
+    monkeypatch.setenv("MIRA_API_TOKEN", "secret-token")
+    assert client.get("/health").status_code == 200

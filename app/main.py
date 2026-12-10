@@ -1,10 +1,11 @@
+import hmac
 import json
 import logging
 import time
 import uuid
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.config import Settings, load_settings
@@ -38,6 +39,17 @@ def get_translator(settings: Annotated[Settings, Depends(get_settings)]) -> Tran
     return _translator
 
 
+def require_token(
+    settings: Annotated[Settings, Depends(get_settings)],
+    x_api_key: Annotated[str | None, Header()] = None,
+) -> None:
+    """If MIRA_API_TOKEN is configured, /translate needs a matching x-api-key header."""
+    if not settings.api_token:
+        return
+    if not x_api_key or not hmac.compare_digest(x_api_key, settings.api_token):
+        raise HTTPException(status_code=401, detail="missing or invalid x-api-key")
+
+
 @app.middleware("http")
 async def add_request_id(request: Request, call_next):
     request.state.request_id = request.headers.get("x-request-id") or uuid.uuid4().hex
@@ -51,7 +63,7 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@app.post("/translate", response_model=TranslateResponse)
+@app.post("/translate", response_model=TranslateResponse, dependencies=[Depends(require_token)])
 def translate(
     body: TranslateRequest,
     request: Request,
