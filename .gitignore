@@ -33,3 +33,7 @@ lambda_package/
 .vscode/
 .idea/
 Thumbs.db
+
+
+# Output of the comparison script's dry run
+results/*dry_run*
