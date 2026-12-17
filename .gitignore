@@ -36,4 +36,4 @@ Thumbs.db
 
 
 # Output of the comparison script's dry run
-results/*dry_run*
+results/*dry_run*acceptance/output/

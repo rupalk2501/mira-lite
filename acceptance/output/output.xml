@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-12-17T14:02:10.369574" rpa="false" schemaversion="5">
+<suite id="s1" name="Api" source="C:\Users\rupal\projects\mira-lite\acceptance\api.robot">
+<test id="s1-t1" name="Health Endpoint Returns 200" line="14">
+<kw name="Get Base Url">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-12-17T14:02:10.492860" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>MIRA_BASE_URL</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.492860" elapsed="0.000000"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-12-17T14:02:10.493859" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>${url}</arg>
+<arg>mode=right</arg>
+<arg>characters=/</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.493859" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${url}</value>
+<status status="PASS" start="2026-12-17T14:02:10.493859" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-17T14:02:10.493859" level="INFO">${base} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${base}</var>
+<doc>Read the API address from the MIRA_BASE_URL environment variable.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.491860" elapsed="0.001999"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-17T14:02:10.494859" level="INFO">Creating Session using : alias=mira, url=https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com, headers={},                     cookies={}, auth=None, timeout=30, proxies=None, verify=True,                     debug=0 </msg>
+<arg>mira</arg>
+<arg>${base}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<arg>verify=${TRUE}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-17T14:02:10.493859" elapsed="0.001000"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-17T14:02:10.917554" level="INFO">GET Request : url=https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com/health 
+ path_url=/health 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2026-12-17T14:02:10.917554" level="INFO">GET Response : url=https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com/health 
+ status=200, reason=OK 
+ headers={'Date': 'Thu, 17 Dec 2026 14:02:10 GMT', 'Content-Type': 'application/json', 'Content-Length': '15', 'Connection': 'keep-alive', 'X-Request-Id': '54e10bc9e21a45bf850baf22083f1927', 'Apigw-Requestid': 'IiG3hio1gi0EJtg='} 
+ body={"status":"ok"} 
+ </msg>
+<msg time="2026-12-17T14:02:10.917554" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>mira</arg>
+<arg>/health</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.494859" elapsed="0.422695"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.918556" elapsed="0.000000"/>
+</kw>
+<doc>The open health check answers without a token.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.490859" elapsed="0.428696"/>
+</test>
+<test id="s1-t2" name="Translate Without Token Is Rejected" line="21">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-17T14:02:10.921554" level="INFO">${payload} = {'text': 'Good morning', 'target_language': 'Finnish'}</msg>
+<var>${payload}</var>
+<arg>text=Good morning</arg>
+<arg>target_language=Finnish</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.920556" elapsed="0.000998"/>
+</kw>
+<kw name="Call Translate">
+<kw name="Get Base Url">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-12-17T14:02:10.923554" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>MIRA_BASE_URL</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.923554" elapsed="0.000000"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-12-17T14:02:10.923554" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>${url}</arg>
+<arg>mode=right</arg>
+<arg>characters=/</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.923554" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${url}</value>
+<status status="PASS" start="2026-12-17T14:02:10.923554" elapsed="0.001009"/>
+</return>
+<msg time="2026-12-17T14:02:10.924563" level="INFO">${base} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${base}</var>
+<doc>Read the API address from the MIRA_BASE_URL environment variable.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.922553" elapsed="0.002010"/>
+</kw>
+<kw name="Set Log Level" owner="BuiltIn">
+<var>${old_level}</var>
+<arg>NONE</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.924563" elapsed="0.000992"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Create Dictionary" owner="BuiltIn">
+<var>${headers}</var>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.925555" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="$auth == 'valid'">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<var>${token}</var>
+<arg>MIRA_API_TOKEN</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:10.926567" elapsed="0.000000"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=${token}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:10.926567" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-17T14:02:10.925555" elapsed="0.001012"/>
+</branch>
+<branch type="ELSE IF" condition="$auth == 'wrong'">
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=this-is-not-the-token</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:10.926567" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-17T14:02:10.926567" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:10.925555" elapsed="0.001012"/>
+</if>
+<kw name="POST" owner="RequestsLibrary">
+<var>${response}</var>
+<arg>${base}/translate</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<arg>verify=${TRUE}</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.927552" elapsed="0.415275"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:10.925555" elapsed="0.417272"/>
+</branch>
+<branch type="FINALLY">
+<kw name="Set Log Level" owner="BuiltIn">
+<arg>${old_level}</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.346825" elapsed="0.001280"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:11.343824" elapsed="0.004281"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:10.925555" elapsed="0.422550"/>
+</try>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>${expected_status}</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.348105" elapsed="0.001012"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-17T14:02:11.349117" elapsed="0.000000"/>
+</return>
+<arg>${payload}</arg>
+<arg>auth=none</arg>
+<arg>expected_status=401</arg>
+<doc>POST to /translate. auth is none, wrong or valid. Logging is switched off
+while the token is handled, so it never reaches log.html.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.922553" elapsed="0.426564"/>
+</kw>
+<doc>No x-api-key header gives 401.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.919555" elapsed="0.430572"/>
+</test>
+<test id="s1-t3" name="Translate With Wrong Token Is Rejected" line="26">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-17T14:02:11.352127" level="INFO">${payload} = {'text': 'Good morning', 'target_language': 'Finnish'}</msg>
+<var>${payload}</var>
+<arg>text=Good morning</arg>
+<arg>target_language=Finnish</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.351128" elapsed="0.000999"/>
+</kw>
+<kw name="Call Translate">
+<kw name="Get Base Url">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-12-17T14:02:11.353128" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>MIRA_BASE_URL</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.353128" elapsed="0.000000"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-12-17T14:02:11.354127" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>${url}</arg>
+<arg>mode=right</arg>
+<arg>characters=/</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.354127" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${url}</value>
+<status status="PASS" start="2026-12-17T14:02:11.354127" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-17T14:02:11.354127" level="INFO">${base} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${base}</var>
+<doc>Read the API address from the MIRA_BASE_URL environment variable.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.353128" elapsed="0.000999"/>
+</kw>
+<kw name="Set Log Level" owner="BuiltIn">
+<var>${old_level}</var>
+<arg>NONE</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.354127" elapsed="0.001000"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Create Dictionary" owner="BuiltIn">
+<var>${headers}</var>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.355127" elapsed="0.001000"/>
+</kw>
+<if>
+<branch type="IF" condition="$auth == 'valid'">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<var>${token}</var>
+<arg>MIRA_API_TOKEN</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:11.356127" elapsed="0.000000"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=${token}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:11.356127" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-17T14:02:11.356127" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE IF" condition="$auth == 'wrong'">
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=this-is-not-the-token</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.357127" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:11.356127" elapsed="0.001000"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:11.356127" elapsed="0.001000"/>
+</if>
+<kw name="POST" owner="RequestsLibrary">
+<var>${response}</var>
+<arg>${base}/translate</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<arg>verify=${TRUE}</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.357127" elapsed="0.409082"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:11.355127" elapsed="0.411082"/>
+</branch>
+<branch type="FINALLY">
+<kw name="Set Log Level" owner="BuiltIn">
+<arg>${old_level}</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.766209" elapsed="0.000998"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:11.766209" elapsed="0.000998"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:11.355127" elapsed="0.412080"/>
+</try>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>${expected_status}</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.767207" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-17T14:02:11.768210" elapsed="0.000000"/>
+</return>
+<arg>${payload}</arg>
+<arg>auth=wrong</arg>
+<arg>expected_status=401</arg>
+<doc>POST to /translate. auth is none, wrong or valid. Logging is switched off
+while the token is handled, so it never reaches log.html.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.352127" elapsed="0.416083"/>
+</kw>
+<doc>A wrong x-api-key gives 401.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.350127" elapsed="0.419571"/>
+</test>
+<test id="s1-t4" name="Blank Text Is Rejected With 422" line="31">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-17T14:02:11.773716" level="INFO">${payload} = {'text': '   ', 'target_language': 'Finnish'}</msg>
+<var>${payload}</var>
+<arg>text=${SPACE}${SPACE}${SPACE}</arg>
+<arg>target_language=Finnish</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.772715" elapsed="0.001001"/>
+</kw>
+<kw name="Call Translate">
+<kw name="Get Base Url">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-12-17T14:02:11.774715" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>MIRA_BASE_URL</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.774715" elapsed="0.000000"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-12-17T14:02:11.775713" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>${url}</arg>
+<arg>mode=right</arg>
+<arg>characters=/</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.775713" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${url}</value>
+<status status="PASS" start="2026-12-17T14:02:11.775713" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-17T14:02:11.775713" level="INFO">${base} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${base}</var>
+<doc>Read the API address from the MIRA_BASE_URL environment variable.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.774715" elapsed="0.000998"/>
+</kw>
+<kw name="Set Log Level" owner="BuiltIn">
+<var>${old_level}</var>
+<arg>NONE</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.776713" elapsed="0.000000"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Create Dictionary" owner="BuiltIn">
+<var>${headers}</var>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.777715" elapsed="0.000000"/>
+</kw>
+<if>
+<branch type="IF" condition="$auth == 'valid'">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<var>${token}</var>
+<arg>MIRA_API_TOKEN</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.778715" elapsed="0.000000"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=${token}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.779730" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:11.778715" elapsed="0.001015"/>
+</branch>
+<branch type="ELSE IF" condition="$auth == 'wrong'">
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=this-is-not-the-token</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:11.779730" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-17T14:02:11.779730" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:11.777715" elapsed="0.002015"/>
+</if>
+<kw name="POST" owner="RequestsLibrary">
+<var>${response}</var>
+<arg>${base}/translate</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<arg>verify=${TRUE}</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.780722" elapsed="0.345614"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:11.776713" elapsed="0.349623"/>
+</branch>
+<branch type="FINALLY">
+<kw name="Set Log Level" owner="BuiltIn">
+<arg>${old_level}</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.126336" elapsed="0.001001"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:12.126336" elapsed="0.001001"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:11.776713" elapsed="0.350624"/>
+</try>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>${expected_status}</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.127337" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-17T14:02:12.127337" elapsed="0.000000"/>
+</return>
+<arg>${payload}</arg>
+<arg>auth=valid</arg>
+<arg>expected_status=422</arg>
+<doc>POST to /translate. auth is none, wrong or valid. Logging is switched off
+while the token is handled, so it never reaches log.html.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.773716" elapsed="0.353621"/>
+</kw>
+<doc>Validation fails before any call to OpenAI is made.</doc>
+<status status="PASS" start="2026-12-17T14:02:11.771715" elapsed="0.356621"/>
+</test>
+<test id="s1-t5" name="Valid Request Returns A Finnish Translation" line="36">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-17T14:02:12.129337" level="INFO">${payload} = {'text': 'Good morning', 'target_language': 'Finnish'}</msg>
+<var>${payload}</var>
+<arg>text=Good morning</arg>
+<arg>target_language=Finnish</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.129337" elapsed="0.000000"/>
+</kw>
+<kw name="Call Translate">
+<kw name="Get Base Url">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-12-17T14:02:12.130337" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>MIRA_BASE_URL</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="0.000000"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-12-17T14:02:12.130337" level="INFO">${url} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${url}</var>
+<arg>${url}</arg>
+<arg>mode=right</arg>
+<arg>characters=/</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${url}</value>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-17T14:02:12.130337" level="INFO">${base} = https://4wnbmfllr1.execute-api.eu-north-1.amazonaws.com</msg>
+<var>${base}</var>
+<doc>Read the API address from the MIRA_BASE_URL environment variable.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.129337" elapsed="0.001000"/>
+</kw>
+<kw name="Set Log Level" owner="BuiltIn">
+<var>${old_level}</var>
+<arg>NONE</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="0.000000"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Create Dictionary" owner="BuiltIn">
+<var>${headers}</var>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="0.001000"/>
+</kw>
+<if>
+<branch type="IF" condition="$auth == 'valid'">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<var>${token}</var>
+<arg>MIRA_API_TOKEN</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.131337" elapsed="0.000000"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=${token}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.131337" elapsed="0.000999"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:12.131337" elapsed="0.000999"/>
+</branch>
+<branch type="ELSE IF" condition="$auth == 'wrong'">
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${headers}</arg>
+<arg>x-api-key=this-is-not-the-token</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="NOT RUN" start="2026-12-17T14:02:12.132336" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-12-17T14:02:12.132336" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:12.131337" elapsed="0.000999"/>
+</if>
+<kw name="POST" owner="RequestsLibrary">
+<var>${response}</var>
+<arg>${base}/translate</arg>
+<arg>json=${payload}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<arg>verify=${TRUE}</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.132336" elapsed="1.920714"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="1.922713"/>
+</branch>
+<branch type="FINALLY">
+<kw name="Set Log Level" owner="BuiltIn">
+<arg>${old_level}</arg>
+<doc>Sets the log threshold to the specified level.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.054053" elapsed="0.001001"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:02:14.054053" elapsed="0.001001"/>
+</branch>
+<status status="PASS" start="2026-12-17T14:02:12.130337" elapsed="1.924717"/>
+</try>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>${expected_status}</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.055054" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-12-17T14:02:14.055054" elapsed="0.000000"/>
+</return>
+<msg time="2026-12-17T14:02:14.056054" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${payload}</arg>
+<arg>auth=valid</arg>
+<arg>expected_status=200</arg>
+<doc>POST to /translate. auth is none, wrong or valid. Logging is switched off
+while the token is handled, so it never reaches log.html.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.129337" elapsed="1.926717"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-17T14:02:14.057064" level="INFO">${body} = {'translation': 'Hyvää huomenta.', 'model': 'gpt-6-luna', 'latency_ms': 1497, 'usage': {'input_tokens': 55, 'output_tokens': 26}, 'request_id': '866439c0ec9c4e0ea530269f725e83a9'}</msg>
+<var>${body}</var>
+<arg>${response.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.056054" elapsed="0.001010"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${body}[translation]</arg>
+<arg>uomenta</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.058055" elapsed="0.001024"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-17T14:02:14.060055" level="INFO">Length is 10.</msg>
+<arg>${body}[model]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.059079" elapsed="0.000976"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-17T14:02:14.061054" level="INFO">Length is 32.</msg>
+<arg>${body}[request_id]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.061054" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${body}[latency_ms] &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.062055" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${body}[usage][input_tokens] &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.063054" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${body}[usage][output_tokens] &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-17T14:02:14.063054" elapsed="0.001002"/>
+</kw>
+<doc>One real call through API Gateway, Lambda and OpenAI.</doc>
+<status status="PASS" start="2026-12-17T14:02:12.128336" elapsed="1.936717"/>
+</test>
+<doc>Acceptance tests for the live mira-lite API on AWS.</doc>
+<status status="PASS" start="2026-12-17T14:02:10.371529" elapsed="3.695534"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Api" id="s1" pass="5" fail="0" skip="0">Api</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
