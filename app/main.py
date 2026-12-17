@@ -13,6 +13,7 @@ from app.llm import OpenAITranslator, TranslationError, Translator
 from app.schemas import TranslateRequest, TranslateResponse, Usage
 
 logger = logging.getLogger("mira")
+logger.setLevel(logging.INFO)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
